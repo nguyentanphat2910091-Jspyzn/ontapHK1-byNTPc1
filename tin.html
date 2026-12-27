@@ -902,14 +902,24 @@
     }
 
     .stat-card.score-highlight {
-      background: linear-gradient(135deg, rgba(37, 99, 235, 0.11), rgba(6, 182, 212, 0.11));
-      border-color: rgba(6, 182, 212, 0.42);
-      box-shadow: 0 8px 22px -12px rgba(37, 99, 235, 0.38);
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.12), rgba(6, 182, 212, 0.14));
+      border-color: rgba(6, 182, 212, 0.48);
+      box-shadow: 0 10px 26px -12px rgba(37, 99, 235, 0.42);
     }
 
     [data-theme="dark"] .stat-card.score-highlight {
-      background: linear-gradient(135deg, rgba(59, 130, 246, 0.18), rgba(34, 211, 238, 0.14));
-      border-color: rgba(34, 211, 238, 0.45);
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(34, 211, 238, 0.16));
+      border-color: rgba(34, 211, 238, 0.52);
+      box-shadow: 0 10px 28px -12px rgba(34, 211, 238, 0.28);
+    }
+
+    .card {
+      transition: border-color 0.22s ease, box-shadow 0.24s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow), 0 0 0 1px rgba(6, 182, 212, 0.08);
     }
 
     .rank-badge {

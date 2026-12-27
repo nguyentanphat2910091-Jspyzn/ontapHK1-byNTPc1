@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ôn Tập Trắc Nghiệm 12 — Cổng Học Tập</title>
   <meta name="description" content="Trang chủ tổng hợp liên kết ôn tập trắc nghiệm lớp 12 theo từng môn học.">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2306b6d4'/%3E%3Cstop offset='100%25' stop-color='%236366f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M18 22h28v5H18zm0 9h20v5H18zm0 9h28v5H18z' fill='%23fff'/%3E%3C/svg%3E">
   <script>
     // Áp dụng giao diện đã lưu ngay trước khi render để tránh chớp sáng
@@ -45,8 +48,8 @@
       --toast-border: rgba(255, 255, 255, 0.12);
       --radius-xl: 24px;
       --radius-lg: 18px;
-      --font-sans: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
-      --font-mono: 'Cascadia Code', 'Fira Code', 'JetBrains Mono', Consolas, 'Courier New', monospace;
+      --font-sans: 'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, monospace;
     }
 
     [data-theme="dark"] {
@@ -179,6 +182,18 @@
       background: var(--surface-glass);
       border-bottom: 1px solid var(--border);
       transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .topbar::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: linear-gradient(90deg, #06b6d4 0%, #3b82f6 50%, #6366f1 100%);
+      opacity: 0.9;
+      pointer-events: none;
     }
 
     .topbar-inner {
@@ -1027,6 +1042,7 @@
     }
 
     .leaderboard-card {
+      position: relative;
       border-radius: var(--radius-xl);
       background: var(--surface);
       backdrop-filter: blur(14px);
@@ -1034,6 +1050,17 @@
       border: 1px solid var(--border);
       box-shadow: var(--shadow-card);
       overflow: hidden;
+    }
+
+    .leaderboard-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #f59e0b 0%, #06b6d4 52%, #65a30d 100%);
+      pointer-events: none;
     }
 
     .leaderboard-header {

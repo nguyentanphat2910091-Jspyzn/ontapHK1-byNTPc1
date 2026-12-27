@@ -142,6 +142,27 @@
       border-radius: 999px;
     }
 
+    .stat-card.score-highlight {
+      background: linear-gradient(135deg, rgba(47, 82, 51, 0.12), rgba(200, 150, 30, 0.15));
+      border-color: rgba(200, 150, 30, 0.48);
+      box-shadow: 0 10px 26px -12px rgba(47, 82, 51, 0.32);
+    }
+
+    [data-theme="dark"] .stat-card.score-highlight {
+      background: linear-gradient(135deg, rgba(107, 158, 108, 0.18), rgba(224, 180, 65, 0.16));
+      border-color: rgba(224, 180, 65, 0.5);
+      box-shadow: 0 10px 28px -12px rgba(224, 180, 65, 0.22);
+    }
+
+    .card {
+      transition: border-color 0.22s ease, box-shadow 0.24s ease;
+    }
+
+    .card:hover {
+      border-color: var(--accent-border);
+      box-shadow: var(--shadow), 0 0 0 1px rgba(200, 150, 30, 0.08);
+    }
+
     /* Header */
     .topbar {
       position: sticky;
@@ -1873,7 +1894,7 @@
         </div>
 
         <div class="result-hero">
-          <div class="stat-card">
+          <div class="stat-card score-highlight">
             <div id="resScore" class="stat-value">0.00</div>
             <div class="stat-label">Điểm (thang 10)</div>
             <div id="resultRankBadge" class="rank-badge">⭐ Đánh giá</div>
