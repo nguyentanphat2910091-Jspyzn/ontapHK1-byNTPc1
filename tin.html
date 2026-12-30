@@ -4000,9 +4000,12 @@ p { color: red; }</div></div><div class="mock-code-col"><div class="mock-code-ti
       if (!wasSubmitted && !state.resultLogged) {
         state.resultLogged = true;
         let earnedPoints = 0;
+        let answeredCount = 0;
         state.items.forEach(it => {
           const q = getQuestionById(it.id);
-          earnedPoints += evaluateQuestion(q, state.answers[q.id]).score;
+          const ev = evaluateQuestion(q, state.answers[q.id]);
+          earnedPoints += ev.score;
+          if (ev.answered) answeredCount += 1;
         });
         const total = state.items.length;
         const score10 = total ? Number(((earnedPoints / total) * 10).toFixed(2)) : 0;
@@ -4011,7 +4014,7 @@ p { color: red; }</div></div><div class="mock-code-col"><div class="mock-code-ti
             subject: "Tin học 12",
             score: score10,
             durationSec: state.elapsed || 0,
-            questionCount: total
+            questionCount: answeredCount
           });
         }
       }
