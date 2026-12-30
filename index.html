@@ -1809,6 +1809,7 @@
 
           <div class="lb-tabs" role="tablist" aria-label="Tiêu chí xếp hạng">
             <button type="button" class="lb-tab is-active" data-lb-tab="attempts" role="tab" aria-selected="true">Nhiều lượt nhất</button>
+            <button type="button" class="lb-tab" data-lb-tab="totalQuestions" role="tab" aria-selected="false">Tổng số câu đã làm</button>
             <button type="button" class="lb-tab" data-lb-tab="totalSec" role="tab" aria-selected="false">Thời gian làm nhiều nhất</button>
             <button type="button" class="lb-tab" data-lb-tab="totalScore" role="tab" aria-selected="false">Tổng điểm cao nhất</button>
           </div>
@@ -2137,6 +2138,7 @@
         .map((item) => ({
           name: String(item.name || '').trim(),
           attempts: Number(item.attempts) || 0,
+          totalQuestions: Number(item.totalQuestions) || 0,
           totalSec: Number(item.totalSec) || 0,
           totalScore: Number(item.totalScore) || 0,
           isGuest: Boolean(
@@ -2151,6 +2153,7 @@
     }
 
     function formatMetric(row, tab) {
+      if (tab === 'totalQuestions') return `${Math.round(row.totalQuestions)} câu`;
       if (tab === 'totalSec') return formatDuration(row.totalSec);
       if (tab === 'totalScore') return `${row.totalScore.toFixed(2)} đ`;
       return `${Math.round(row.attempts)} lượt`;

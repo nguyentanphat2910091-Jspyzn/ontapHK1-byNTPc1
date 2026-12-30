@@ -1085,6 +1085,7 @@ const USER_LOG_SHEET_URL = "https://script.google.com/macros/s/AKfycbxjFVOp8iing
       subject: String(data.subject || ""),
       score: Number(data.score) || 0,
       durationSec: Math.max(0, Math.round(Number(data.durationSec) || 0)),
+      questionCount: Math.max(0, Math.round(Number(data.questionCount) || 0)),
       time: new Date().toISOString()
     };
 
