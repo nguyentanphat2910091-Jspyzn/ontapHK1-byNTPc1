@@ -1309,6 +1309,208 @@
       background: rgba(34, 211, 238, 0.18);
     }
 
+    .lb-guest-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: rgba(100, 116, 139, 0.14);
+      color: #475569;
+      border: 1px solid rgba(100, 116, 139, 0.3);
+    }
+
+    [data-theme="dark"] .lb-guest-badge {
+      color: #cbd5e1;
+      background: rgba(148, 163, 184, 0.16);
+      border-color: rgba(148, 163, 184, 0.32);
+    }
+
+    .lb-note {
+      margin: 12px 0 0;
+      font-size: 0.78rem;
+      color: var(--text-subtle);
+      text-align: right;
+    }
+
+    /* =====================================================
+       SỐ HỌC SINH ĐANG ONLINE & BẢNG CHI TIẾT ADMIN
+       ===================================================== */
+    .online-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.34);
+      color: #047857;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    [data-theme="dark"] .online-pill {
+      background: rgba(52, 211, 153, 0.14);
+      border-color: rgba(52, 211, 153, 0.36);
+      color: #6ee7b7;
+    }
+
+    .online-dot {
+      position: relative;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      flex-shrink: 0;
+    }
+
+    .online-dot::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid #10b981;
+      opacity: 0;
+      animation: dotPulse 2s ease-out infinite;
+    }
+
+    .admin-online-section {
+      margin-top: 32px;
+      display: none;
+    }
+
+    .admin-online-section.is-visible {
+      display: block;
+    }
+
+    .admin-online-card {
+      position: relative;
+      border-radius: var(--radius-xl);
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(16, 185, 129, 0.34);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .admin-online-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #10b981 0%, #06b6d4 100%);
+      pointer-events: none;
+    }
+
+    .admin-online-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 24px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .admin-online-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .admin-tag {
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      background: rgba(245, 158, 11, 0.16);
+      color: #b45309;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    [data-theme="dark"] .admin-tag {
+      color: #fbbf24;
+    }
+
+    .admin-online-sub {
+      margin: 2px 0 0;
+      font-size: 0.8rem;
+      color: var(--text-subtle);
+    }
+
+    .admin-online-body {
+      padding: 14px 24px 18px;
+    }
+
+    .admin-online-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .admin-online-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 13px;
+      background: var(--pill-bg);
+      border: 1px solid var(--border);
+    }
+
+    .admin-user-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .admin-user-info {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .admin-user-name-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .admin-user-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .admin-user-subject {
+      font-size: 0.78rem;
+      color: var(--text-subtle);
+      font-weight: 600;
+    }
+
+    .admin-user-time {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-subtle);
+      white-space: nowrap;
+    }
+
     .lb-metric {
       font-family: var(--font-mono);
       font-weight: 800;
@@ -1508,6 +1710,10 @@
           <span class="pulse-dot" aria-hidden="true"></span>
           <span id="heroStatus">Đang tải trạng thái môn học…</span>
         </div>
+        <span class="online-pill" id="onlinePill" aria-live="polite">
+          <span class="online-dot" aria-hidden="true"></span>
+          <span id="onlineCountText">— đang online</span>
+        </span>
         <h1>Chọn môn học để <span class="accent">bắt đầu ôn tập</span></h1>
         <p>Tổng hợp các trang luyện trắc nghiệm lớp 12 trên GitHub Pages — giao diện gọn gàng, tối ưu cho cả máy tính và điện thoại.</p>
       </div>
@@ -1568,6 +1774,21 @@
       </div>
       <div class="subjects-grid" id="subjectsGrid" aria-live="polite"></div>
 
+      <section class="admin-online-section" id="adminOnlineSection" aria-labelledby="adminOnlineTitle">
+        <div class="admin-online-card">
+          <div class="admin-online-head">
+            <div>
+              <h2 class="admin-online-title" id="adminOnlineTitle">
+                <span>🟢 Học sinh đang trực tuyến</span>
+                <span class="admin-tag">ADMIN</span>
+              </h2>
+              <p class="admin-online-sub" id="adminOnlineSub">Chỉ tài khoản Admin mới xem được chi tiết này</p>
+            </div>
+          </div>
+          <div class="admin-online-body" id="adminOnlineBody" aria-live="polite"></div>
+        </div>
+      </section>
+
       <section class="leaderboard-section" id="leaderboardSection" aria-labelledby="leaderboardTitle">
         <div class="leaderboard-card">
           <div class="leaderboard-header">
@@ -1575,7 +1796,7 @@
               <div class="leaderboard-trophy" aria-hidden="true">🏆</div>
               <div>
                 <h2 class="leaderboard-title" id="leaderboardTitle">Bảng xếp hạng ôn tập</h2>
-                <p class="leaderboard-sub">Top 10 học sinh nổi bật • Đồng bộ qua Google Sheets</p>
+                <p class="leaderboard-sub" id="lbSub">Tất cả học sinh • Đồng bộ qua Google Sheets</p>
               </div>
             </div>
             <div class="leaderboard-controls">
@@ -1917,7 +2138,14 @@
           name: String(item.name || '').trim(),
           attempts: Number(item.attempts) || 0,
           totalSec: Number(item.totalSec) || 0,
-          totalScore: Number(item.totalScore) || 0
+          totalScore: Number(item.totalScore) || 0,
+          isGuest: Boolean(
+            item.isGuest === true ||
+            item.isGuest === 1 ||
+            item.isGuest === '1' ||
+            String(item.isGuest || '').toLowerCase() === 'true' ||
+            String(item.role || item.type || '').toLowerCase() === 'guest'
+          )
         }))
         .filter((item) => item.name.length > 0);
     }
@@ -1941,8 +2169,12 @@
       }
 
       const sorted = [...lbRows]
-        .sort((a, b) => (b[lbActiveTab] || 0) - (a[lbActiveTab] || 0))
-        .slice(0, 10);
+        .sort((a, b) => (b[lbActiveTab] || 0) - (a[lbActiveTab] || 0));
+
+      const lbSubEl = document.getElementById('lbSub');
+      if (lbSubEl) {
+        lbSubEl.textContent = `Tất cả ${sorted.length} học sinh • Đồng bộ qua Google Sheets`;
+      }
 
       const currentName = getCurrentUsername().toLowerCase();
       const medals = ['🥇', '🥈', '🥉'];
@@ -1953,6 +2185,7 @@
         const rankClass = rank <= 3 ? `rank-${rank}` : '';
         const meClass = isMe ? 'is-me' : '';
         const rankDisplay = rank <= 3 ? medals[rank - 1] : rank;
+        const guestBadge = row.isGuest ? `<span class="lb-guest-badge" title="Tài khoản khách (không có mật khẩu)">Khách</span>` : '';
         const meBadge = isMe ? `<span class="lb-me-badge">Bạn</span>` : '';
 
         return `
@@ -1960,6 +2193,7 @@
             <span class="lb-rank" aria-label="Hạng ${rank}">${rankDisplay}</span>
             <span class="lb-user">
               <span class="lb-name">${escapeHtml(row.name)}</span>
+              ${guestBadge}
               ${meBadge}
             </span>
             <span class="lb-metric">${escapeHtml(formatMetric(row, lbActiveTab))}</span>
@@ -1967,7 +2201,87 @@
         `;
       }).join('');
 
-      lbBodyEl.innerHTML = `<ol class="lb-list">${itemsHtml}</ol>`;
+      lbBodyEl.innerHTML = `<ol class="lb-list">${itemsHtml}</ol><p class="lb-note">Chú thích: Nhãn <strong>Khách</strong> đánh dấu tài khoản khách (không có mật khẩu).</p>`;
+    }
+
+    function getAdminToken() {
+      if (window.HubAuth && typeof window.HubAuth.getAdminToken === 'function') {
+        return window.HubAuth.getAdminToken();
+      }
+      try {
+        return (localStorage.getItem('hub_admin_token') || '').trim();
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function formatRelativeTime(isoOrMs) {
+      const ts = typeof isoOrMs === 'number' ? isoOrMs : Date.parse(isoOrMs);
+      if (!Number.isFinite(ts)) return 'vừa xong';
+      const diffSec = Math.max(0, Math.round((Date.now() - ts) / 1000));
+      if (diffSec < 30) return 'vừa xong';
+      if (diffSec < 60) return `${diffSec}s trước`;
+      const mins = Math.floor(diffSec / 60);
+      return `${mins}p trước`;
+    }
+
+    function renderOnlineStatus(payload) {
+      const pillText = document.getElementById('onlineCountText');
+      const adminSection = document.getElementById('adminOnlineSection');
+      const adminSub = document.getElementById('adminOnlineSub');
+      const adminBody = document.getElementById('adminOnlineBody');
+
+      const hasOnlineCount = payload && !Array.isArray(payload) && typeof payload.onlineCount === 'number';
+      if (pillText) {
+        pillText.textContent = hasOnlineCount
+          ? `${payload.onlineCount} đang ôn tập`
+          : '— đang online';
+      }
+
+      const onlineUsers = payload && !Array.isArray(payload) && Array.isArray(payload.onlineUsers)
+        ? payload.onlineUsers
+        : null;
+
+      if (adminSection && adminBody) {
+        if (onlineUsers) {
+          adminSection.classList.add('is-visible');
+          if (adminSub) {
+            adminSub.textContent = `Hiện có ${onlineUsers.length} người đang mở web (tính cả Admin & Khách)`;
+          }
+          if (onlineUsers.length === 0) {
+            adminBody.innerHTML = `<div class="lb-state">Chưa có ai đang hoạt động trong 2 phút gần đây.</div>`;
+          } else {
+            const listHtml = onlineUsers.map((u) => {
+              const name = String(u.name || '').trim() || 'Không rõ';
+              const subject = String(u.subject || 'Trang chủ').trim();
+              const isGuest = Boolean(u.isGuest);
+              const isAdminUser = Boolean(u.isAdmin);
+              const tagHtml = isAdminUser
+                ? `<span class="admin-tag">Admin</span>`
+                : (isGuest ? `<span class="lb-guest-badge">Khách</span>` : '');
+              return `
+                <li class="admin-online-item">
+                  <div class="admin-user-left">
+                    <span class="online-dot" aria-hidden="true"></span>
+                    <div class="admin-user-info">
+                      <div class="admin-user-name-row">
+                        <span class="admin-user-name">${escapeHtml(name)}</span>
+                        ${tagHtml}
+                      </div>
+                      <span class="admin-user-subject">📖 ${escapeHtml(subject)}</span>
+                    </div>
+                  </div>
+                  <span class="admin-user-time">${escapeHtml(formatRelativeTime(u.lastSeen))}</span>
+                </li>
+              `;
+            }).join('');
+            adminBody.innerHTML = `<ul class="admin-online-list">${listHtml}</ul>`;
+          }
+        } else {
+          adminSection.classList.remove('is-visible');
+          adminBody.innerHTML = '';
+        }
+      }
     }
 
     async function loadLeaderboard() {
@@ -1976,6 +2290,7 @@
         lbRows = [];
         lbLoaded = true;
         renderLeaderboard();
+        renderOnlineStatus(null);
         return;
       }
 
@@ -1986,12 +2301,16 @@
       }
 
       try {
-        const res = await fetch(endpoint, { method: 'GET', cache: 'no-store' });
+        const token = getAdminToken();
+        const sep = endpoint.includes('?') ? '&' : '?';
+        const url = token ? `${endpoint}${sep}adminToken=${encodeURIComponent(token)}` : endpoint;
+        const res = await fetch(url, { method: 'GET', cache: 'no-store' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const json = await res.json();
         lbRows = normalizeLeaderboardRows(json);
         lbLoaded = true;
         renderLeaderboard();
+        renderOnlineStatus(json);
       } catch (err) {
         lbLoaded = true;
         lbBodyEl.innerHTML = `<div class="lb-state">Không thể tải bảng xếp hạng lúc này. Vui lòng bấm <strong>↻ Làm mới</strong> để thử lại.</div>`;
@@ -2016,7 +2335,11 @@
     lbRefreshBtn.addEventListener('click', loadLeaderboard);
 
     // Đợi auth.js tải xong rồi mới lấy URL Google Sheets & vẽ bảng xếp hạng
-    window.addEventListener('DOMContentLoaded', loadLeaderboard);
+    window.addEventListener('DOMContentLoaded', () => {
+      loadLeaderboard();
+      setInterval(loadLeaderboard, 45000);
+    });
+    window.addEventListener('hub:auth-changed', loadLeaderboard);
   </script>
   <script src="./auth.js"></script>
   <script src="./noel.js"></script>

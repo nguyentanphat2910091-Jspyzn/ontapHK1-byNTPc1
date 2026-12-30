@@ -15,6 +15,10 @@ const USER_LOG_SHEET_URL = "https://script.google.com/macros/s/AKfycbxjFVOp8iing
 (function () {
   const KEY_NAME = "hub_username";
   const KEY_IS_GUEST = "hub_is_guest";
+  const KEY_ADMIN_TOKEN = "hub_admin_token";
+  const KEY_IS_ADMIN = "hub_is_admin";
+  const HEARTBEAT_INTERVAL_MS = 45000;
+  let heartbeatTimer = null;
 
   function safeGet(key) {
     try {
@@ -39,8 +43,99 @@ const USER_LOG_SHEET_URL = "https://script.google.com/macros/s/AKfycbxjFVOp8iing
   function getUser() {
     return {
       name: safeGet(KEY_NAME),
-      isGuest: safeGet(KEY_IS_GUEST) === "1"
+      isGuest: safeGet(KEY_IS_GUEST) === "1",
+      isAdmin: safeGet(KEY_IS_ADMIN) === "1" && Boolean(safeGet(KEY_ADMIN_TOKEN))
     };
+  }
+
+  function getAdminToken() {
+    return safeGet(KEY_ADMIN_TOKEN);
+  }
+
+  function isAdmin() {
+    return safeGet(KEY_IS_ADMIN) === "1" && Boolean(safeGet(KEY_ADMIN_TOKEN));
+  }
+
+  function getCurrentSubjectLabel() {
+    const p = (window.location.pathname || "").toLowerCase();
+    if (p.includes("tin")) return "Tin học 12";
+    if (p.includes("gdqp")) return "GDQP & AN 12";
+    if (p.includes("su")) return "Lịch sử 12";
+    return "Trang chủ";
+  }
+
+  function sendHeartbeat() {
+    const endpoint = (USER_LOG_SHEET_URL || "").trim();
+    const user = getUser();
+    if (!endpoint || !user.name) return;
+
+    try {
+      fetch(endpoint, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          event: "heartbeat",
+          name: user.name,
+          isGuest: user.isGuest,
+          isAdmin: user.isAdmin,
+          page: window.location.pathname,
+          subject: getCurrentSubjectLabel(),
+          time: new Date().toISOString()
+        })
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
+  function startHeartbeat() {
+    if (heartbeatTimer) {
+      clearInterval(heartbeatTimer);
+      heartbeatTimer = null;
+    }
+    const user = getUser();
+    if (!user.name) return;
+    sendHeartbeat();
+    heartbeatTimer = setInterval(sendHeartbeat, HEARTBEAT_INTERVAL_MS);
+  }
+
+  function stopHeartbeat() {
+    if (heartbeatTimer) {
+      clearInterval(heartbeatTimer);
+      heartbeatTimer = null;
+    }
+  }
+
+  function sendOfflineBeacon() {
+    const endpoint = (USER_LOG_SHEET_URL || "").trim();
+    const name = safeGet(KEY_NAME);
+    if (!endpoint || !name) return;
+
+    const payload = JSON.stringify({
+      event: "offline",
+      name: name,
+      time: new Date().toISOString()
+    });
+
+    try {
+      if (navigator.sendBeacon) {
+        const blob = new Blob([payload], { type: "text/plain;charset=utf-8" });
+        navigator.sendBeacon(endpoint, blob);
+      } else {
+        fetch(endpoint, {
+          method: "POST",
+          mode: "no-cors",
+          keepalive: true,
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: payload
+        }).catch(function () {});
+      }
+    } catch (e) {}
+  }
+
+  function dispatchAuthChanged() {
+    try {
+      window.dispatchEvent(new CustomEvent("hub:auth-changed", { detail: getUser() }));
+    } catch (e) {}
   }
 
   async function hashPassword(password) {
@@ -846,10 +941,21 @@ const USER_LOG_SHEET_URL = "https://script.google.com/macros/s/AKfycbxjFVOp8iing
           safeSet(KEY_NAME, finalName);
           if (isGuestMode) {
             safeSet(KEY_IS_GUEST, "1");
+            safeRemove(KEY_IS_ADMIN);
+            safeRemove(KEY_ADMIN_TOKEN);
           } else {
             safeRemove(KEY_IS_GUEST);
+            if (res.isAdmin && res.adminToken) {
+              safeSet(KEY_IS_ADMIN, "1");
+              safeSet(KEY_ADMIN_TOKEN, String(res.adminToken));
+            } else {
+              safeRemove(KEY_IS_ADMIN);
+              safeRemove(KEY_ADMIN_TOKEN);
+            }
           }
           updateWidget();
+          startHeartbeat();
+          dispatchAuthChanged();
           closeModal();
         } else if (isGuestMode) {
           nameInputEl.classList.add("is-error");
@@ -930,14 +1036,20 @@ const USER_LOG_SHEET_URL = "https://script.google.com/macros/s/AKfycbxjFVOp8iing
     if (user.name) {
       sendUserLog("logout", user.name);
     }
+    stopHeartbeat();
     safeRemove(KEY_NAME);
     safeRemove(KEY_IS_GUEST);
+    safeRemove(KEY_IS_ADMIN);
+    safeRemove(KEY_ADMIN_TOKEN);
     window.location.reload();
   }
 
   function resetUser() {
+    stopHeartbeat();
     safeRemove(KEY_NAME);
     safeRemove(KEY_IS_GUEST);
+    safeRemove(KEY_IS_ADMIN);
+    safeRemove(KEY_ADMIN_TOKEN);
     updateWidget();
     openModal(false);
   }
@@ -949,7 +1061,16 @@ const USER_LOG_SHEET_URL = "https://script.google.com/macros/s/AKfycbxjFVOp8iing
     const user = getUser();
     if (!user.name) {
       openModal(false);
+    } else {
+      startHeartbeat();
     }
+
+    window.addEventListener("pagehide", sendOfflineBeacon);
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible" && getUser().name) {
+        sendHeartbeat();
+      }
+    });
   }
 
   function submitQuizResult(data) {
@@ -960,6 +1081,7 @@ const USER_LOG_SHEET_URL = "https://script.google.com/macros/s/AKfycbxjFVOp8iing
     const payload = {
       event: "submit_quiz",
       name: name,
+      isGuest: safeGet(KEY_IS_GUEST) === "1",
       subject: String(data.subject || ""),
       score: Number(data.score) || 0,
       durationSec: Math.max(0, Math.round(Number(data.durationSec) || 0)),
@@ -981,6 +1103,8 @@ const USER_LOG_SHEET_URL = "https://script.google.com/macros/s/AKfycbxjFVOp8iing
 
   window.HubAuth = {
     getUser: getUser,
+    isAdmin: isAdmin,
+    getAdminToken: getAdminToken,
     getSheetUrl: function () {
       return (USER_LOG_SHEET_URL || "").trim();
     },
